@@ -1,6 +1,6 @@
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    id("com.android.library")
+    id("org.jetbrains.kotlin.android")
     id("maven-publish")
 }
 
@@ -35,9 +35,9 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
 
     // For image loading
     implementation("io.coil-kt:coil:2.6.0")
@@ -46,9 +46,10 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.2")
     implementation("androidx.fragment:fragment-ktx:1.8.2")
 
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
+    // Tests
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }
 
 // Publishing configuration
@@ -58,14 +59,14 @@ afterEvaluate {
             create<MavenPublication>("release") {
                 from(components["release"])
 
-                groupId = "com.github.aman"
-                artifactId = "imagepicker2"
-                version = "1.0.0"
+                groupId = "com.github.GitAmanS"
+                artifactId = "ImagePicker2"
+                version = "1.0.1" // New tag version
 
                 pom {
                     name.set("ImagePicker2")
                     description.set("A beautiful Kotlin image picker library with camera & gallery support.")
-                    url.set("https://github.com/aman/ImagePicker2")
+                    url.set("https://github.com/GitAmanS/ImagePicker2")
 
                     licenses {
                         license {
@@ -83,9 +84,9 @@ afterEvaluate {
                     }
 
                     scm {
-                        connection.set("scm:git:github.com/aman/ImagePicker2.git")
-                        developerConnection.set("scm:git:ssh://github.com/aman/ImagePicker2.git")
-                        url.set("https://github.com/aman/ImagePicker2")
+                        connection.set("scm:git:github.com/GitAmanS/ImagePicker2.git")
+                        developerConnection.set("scm:git:ssh://github.com/GitAmanS/ImagePicker2.git")
+                        url.set("https://github.com/GitAmanS/ImagePicker2")
                     }
                 }
             }
